@@ -34,6 +34,10 @@ developer or publisher, or by NVIDIA.
 4. Start with `series-x.cmd` (16 GB+ VRAM) or `series-s.cmd` (8–12 GB). In **F10**, set the
    upscaler to `dlss` and frame generation to `2x`.
 
+**AmericasLauncher:** add `https://github.com/kayden1125/LarpNvid.git` as a custom runner and click
+**Build**. The build makes `target\release\victory.exe` (the name custom runners look for) as well as
+`larp.exe`; both are the same program.
+
 ---
 
 ## Documentation Hub
