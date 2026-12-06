@@ -36,7 +36,16 @@ developer or publisher, or by NVIDIA.
 
 **AmericasLauncher:** add `https://github.com/kayden1125/LarpNvid.git` as a custom runner and click
 **Build**. The build makes `target\release\victory.exe` (the name custom runners look for) as well as
-`larp.exe`; both are the same program.
+`larp.exe`; both are the same program. `nv-profile` (step 3) covers both names.
+
+Run from the build folder, it can't find DLSS or FSR on its own: without the two settings below it
+runs with no DLSS, FSR or frame generation. Point them at the `bin\dlss\` and `bin\fsr\` folders of
+your `Larp\` folder once (normal PowerShell), then restart AmericasLauncher:
+
+```powershell
+[Environment]::SetEnvironmentVariable('LARP_DLSS_PATH', 'C:\path\to\Larp\bin\dlss', 'User')
+[Environment]::SetEnvironmentVariable('LARP_FSR_PATH', 'C:\path\to\Larp\bin\fsr', 'User')
+```
 
 ---
 

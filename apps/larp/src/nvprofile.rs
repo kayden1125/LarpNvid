@@ -89,7 +89,9 @@ pub fn bytes_of(mb: u32) -> u32 {
 
 pub fn exe_names(own: Option<&str>, extra: &[String]) -> Vec<String> {
     let mut names: Vec<String> = Vec::new();
-    let candidates = std::iter::once("larp.exe")
+    // victory.exe: the same program as built for AmericasLauncher's custom runners.
+    let candidates = ["larp.exe", "victory.exe"]
+        .into_iter()
         .chain(own)
         .chain(extra.iter().map(String::as_str));
     for name in candidates {
