@@ -38,9 +38,14 @@ developer or publisher, or by NVIDIA.
 **Build**. The build makes `target\release\victory.exe` (the name custom runners look for) as well as
 `larp.exe`; both are the same program. `nv-profile` (step 3) covers both names.
 
-Run from the build folder, it can't find DLSS or FSR on its own: without the two settings below it
-runs with no DLSS, FSR or frame generation. Point them at the `bin\dlss\` and `bin\fsr\` folders of
-your `Larp\` folder once (normal PowerShell), then restart AmericasLauncher:
+The build doesn't include the runtime files from the FULL package, so after the first build, once:
+
+1. Copy `Larp\bin\D3D12\` (Microsoft's DirectX 12 runtime 1.620) and `Larp\bin\SDL3.dll` into
+   `<AmericasLauncher>\sources\<runner>\target\release\`. Without `D3D12\` the game stops at start with
+   "The D3D12 SDK version configuration of the host exe is invalid (0x887E0003)".
+2. Without the two settings below it runs with no DLSS, FSR or frame generation. Point them at the
+   `bin\dlss\` and `bin\fsr\` folders of your `Larp\` folder (normal PowerShell), then restart
+   AmericasLauncher:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('LARP_DLSS_PATH', 'C:\path\to\Larp\bin\dlss', 'User')
